@@ -8,7 +8,10 @@
 
 © Jeremy Simon Thornton 2024   v @PROJECT_VERSION@
 ```
-Retro C library for the DOS INT 21h API: files, memory, errors and system services.
+# DOSLIB
+C99/8086 library for the DOS INT 21h API: files, memory, errors and system services.
+
+Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones, built with Open Watcom (large model).
 
 > [!NOTE]
 > I write my own code and use Claude to automate the test harnesses
