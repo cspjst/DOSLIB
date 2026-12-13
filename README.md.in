@@ -12,6 +12,8 @@ Retro C library for the DOS INT 21h API: files, memory, errors and system servic
 
 > [!NOTE]
 > I write my own code and use Claude to automate the test harnesses
+>
+> How I work with Claude, and what it may do here: [claude/claude-agreement.md](claude/claude-agreement.md)
 
 Also, (see [BIOSLIB](https://github.com/cspjst/BIOSLIB/)) inspired by David Jurgens' HelpPC Reference Library and my desire to practice 8086 assembly language like it was 1986 :)
 
