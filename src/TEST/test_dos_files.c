@@ -25,7 +25,7 @@ void test_dos_files() {
     dos_file_handle_t fh;
     dos_error_code_t err;
 
-    err = dos_create_file("TESTFILE.TXT",CREATE_READ_WRITE , &fh);
+    err = dos_create_file("TESTFILE.TXT",DOS_CREATE_READ_WRITE , &fh);
     assert(err == DOS_SUCCESS);
     assert(fh != 0xFFFF);
     printf("File created successfully, handle: 0x%04X\n", fh);
@@ -50,7 +50,7 @@ void test_dos_files() {
 
     // Test 4: File opening
     printf("4. Testing file opening...\n");
-    err = dos_open_file("TESTFILE.TXT", ACCESS_READ_ONLY, &fh);
+    err = dos_open_file("TESTFILE.TXT", DOS_ACCESS_READ_ONLY, &fh);
     assert(err == DOS_SUCCESS);
     assert(fh != 0xFFFF);
     printf("File opened successfully, handle: 0x%04X\n", fh);
@@ -74,20 +74,20 @@ void test_dos_files() {
     dos_file_position_t new_pos;
 
     // Seek to beginning
-    err = dos_move_file_pointer(fh, 0, FSEEK_SET, &new_pos); // SEEK_SET
+    err = dos_move_file_pointer(fh, 0, DOS_FSEEK_SET, &new_pos); // SEEK_SET
     assert(err == DOS_SUCCESS);
     assert(new_pos == DOS_SUCCESS);
     printf("Seek to beginning successful\n");
 
     // Seek to position 7
     new_pos = 7;
-    err = dos_move_file_pointer(fh, 7, FSEEK_SET, &new_pos);
+    err = dos_move_file_pointer(fh, 7, DOS_FSEEK_SET, &new_pos);
     assert(err == DOS_SUCCESS);
     assert(new_pos == 7);
     printf("Seek to position 7 successful\n");
 
     new_pos = -2;
-    err = dos_move_file_pointer(fh, -2, FSEEK_CUR, &new_pos);
+    err = dos_move_file_pointer(fh, -2, DOS_FSEEK_CUR, &new_pos);
     assert(err == DOS_SUCCESS);
     assert(new_pos == 5);
     printf("Seek to position 5 successful\n");
@@ -145,7 +145,7 @@ void test_dos_files() {
     printf("10. Testing error conditions...\n");
 
     // Try to open non-existent file
-    err = dos_open_file("NONEXISTENT.FIL",ACCESS_READ_ONLY , &fh);
+    err = dos_open_file("NONEXISTENT.FIL",DOS_ACCESS_READ_ONLY , &fh);
     assert(err != 0);
     printf("Non-existent file handling correct (error: %d)\n", err);
 
@@ -169,7 +169,7 @@ void test_dos_files() {
     printf("12. Testing boundary conditions...\n");
 
     // Create empty file
-    err = dos_create_file("EMPTY.TXT", CREATE_READ_WRITE, &fh);
+    err = dos_create_file("EMPTY.TXT", DOS_CREATE_READ_WRITE, &fh);
     assert(err == DOS_SUCCESS);
 
     // Test write 0 bytes (should succeed)
@@ -194,13 +194,13 @@ void test_dos_files() {
 #ifdef NOT_DOSBOX
     // Test 13: File attribute manipulation
     printf("13. Testing file attribute manipulation...\n");
-    err = dos_create_file("ATTRTEST.TXT", CREATE_READ_WRITE, &fh);
+    err = dos_create_file("ATTRTEST.TXT", DOS_CREATE_READ_WRITE, &fh);
     printf("err = %i\n", err);
     assert(err == DOS_SUCCESS);
     dos_close_file(fh);
 
     // Set read-only attribute
-    err = dos_set_file_attributes("ATTRTEST.TXT", ATTR_READ_ONLY);
+    err = dos_set_file_attributes("ATTRTEST.TXT", DOS_ATTR_READ_ONLY);
     assert(err == DOS_SUCCESS);
     printf("Read-only attribute set\n");
 
@@ -208,10 +208,10 @@ void test_dos_files() {
     // Verify attribute
     err = dos_get_file_attributes("ATTRTEST.TXT", &attrs);
     assert(err == DOS_SUCCESS);
-    assert((attrs & ATTR_READ_ONLY) == 1); // Read-only bit set
+    assert((attrs & DOS_ATTR_READ_ONLY) == 1); // Read-only bit set
     printf("Read-only attribute verified: 0x%02X\n", attrs);
 
-    err = dos_open_file("ATTRTEST.TXT", ACCESS_WRITE_ONLY, &fh);
+    err = dos_open_file("ATTRTEST.TXT", DOS_ACCESS_WRITE_ONLY, &fh);
     assert(err != 0);
     printf("Read-only file write protection working (error: %d)\n", err);
 
@@ -222,7 +222,7 @@ void test_dos_files() {
 
     // Test 14: Large file operations
     printf("14. Testing large file operations...\n");
-    err = dos_create_file("BOUNDARY.TXT", CREATE_READ_WRITE, &fh);
+    err = dos_create_file("BOUNDARY.TXT", DOS_CREATE_READ_WRITE, &fh);
     assert(err == DOS_SUCCESS);
 
     // Write multiple chunks
@@ -237,7 +237,7 @@ void test_dos_files() {
     printf("Multiple chunk writes successful\n");
 
     // Seek to various positions
-    err = dos_move_file_pointer(fh, 100, FSEEK_SET, &new_pos);
+    err = dos_move_file_pointer(fh, 100, DOS_FSEEK_SET, &new_pos);
     assert(err == DOS_SUCCESS);
     assert(new_pos == 100);
     printf("Large file seek successful\n");
@@ -262,7 +262,7 @@ void test_dos_files() {
     printf("16. Testing file tools...\n");
     dos_file_size_t size = 0xFFFF;
     uint16_t bytes = 0;
-    err = dos_create_file("TOOLS.TXT", CREATE_READ_WRITE, &fh);
+    err = dos_create_file("TOOLS.TXT", DOS_CREATE_READ_WRITE, &fh);
     assert(err == DOS_SUCCESS);
 
     // empty file tests
@@ -284,7 +284,7 @@ void test_dos_files() {
     printf("Write size, exists and eof working.\n");
 
     // reopen file
-    assert(dos_open_file("TOOLS.TXT", ACCESS_READ_WRITE, &fh)  == DOS_SUCCESS);
+    assert(dos_open_file("TOOLS.TXT", DOS_ACCESS_READ_WRITE, &fh)  == DOS_SUCCESS);
     assert(dos_file_size(fh, &size) == DOS_SUCCESS);
     assert(dos_file_exists("TOOLS.TXT") == DOS_SUCCESS);
     assert(dos_file_eof(fh)  != DOS_SUCCESS);
@@ -308,7 +308,7 @@ void test_dos_files() {
 
     // Seek back
     dos_file_position_t pos;
-    err = dos_move_file_pointer(fh, -12, FSEEK_END, &pos);
+    err = dos_move_file_pointer(fh, -12, DOS_FSEEK_END, &pos);
     assert(err  == DOS_SUCCESS);
     err = dos_file_eof(fh);
     assert(err != DOS_SUCCESS);
@@ -379,15 +379,15 @@ void test_dos_files() {
 
     // create known files to find
     dos_file_handle_t fh1, fh2, fh3;
-    dos_create_file("FIND1.TXT", CREATE_READ_WRITE, &fh1);
-    dos_create_file("FIND2.TXT", CREATE_READ_WRITE, &fh2);
-    dos_create_file("FIND3.TXT", CREATE_READ_WRITE, &fh3);
+    dos_create_file("FIND1.TXT", DOS_CREATE_READ_WRITE, &fh1);
+    dos_create_file("FIND2.TXT", DOS_CREATE_READ_WRITE, &fh2);
+    dos_create_file("FIND3.TXT", DOS_CREATE_READ_WRITE, &fh3);
     dos_close_file(fh1);
     dos_close_file(fh2);
     dos_close_file(fh3);
 
     // find first
-    err = dos_find_first_file("FIND*.TXT", FIND_NORMAL);
+    err = dos_find_first_file("FIND*.TXT", DOS_FIND_NORMAL);
     assert(err == DOS_SUCCESS);
     printf("Found first: %s\n", dta.filename);
 
@@ -407,7 +407,7 @@ void test_dos_files() {
     printf("Find next correctly exhausted (error: %d)\n", err);
 
     // find non-existent filespec
-    err = dos_find_first_file("NOTHING.XYZ", FIND_NORMAL);
+    err = dos_find_first_file("NOTHING.XYZ", DOS_FIND_NORMAL);
     assert(err != 0);
     dos_perror("", err);
     printf("Non-existent filespec correctly handled (error: %d)\n", err);

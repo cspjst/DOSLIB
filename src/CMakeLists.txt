@@ -48,7 +48,7 @@ configure_file(
 )
 
 # Build mode selection
-set(MAKE_LIB ON)
+option(MAKE_LIB "Build DOS.lib, and link TEST.exe against it" ON)  # or cmake -D MAKE_LIB=ON/OFF
 
 if(MAKE_LIB)
     # DOS.LIB from library code; TEST.exe gets DOS code only via the lib

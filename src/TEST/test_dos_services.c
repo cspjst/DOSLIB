@@ -57,10 +57,9 @@ void test_interrupt_vectors() {
 void test_terminate_process() {
     printf("Test DOS Terminate with return code 42 y/n\n");
     char yn = getchar();
-    if(yn == 'y') {
+    if (yn == 'y') {
         dos_terminate_process_with_return_code(42);
-    }
-    else {
+    } else {
        printf("Test DOS Terminate function deferred.\n\n");
     }
 }
@@ -117,7 +116,7 @@ void test_mcb() {
     printf("Chain ID: %c\n", mcb[0]);
 
     printf("Header: ");
-    for(int i = 0; i < 16; ++i) {
+    for (int i = 0; i < 16; ++i) {
         unsigned char c = (unsigned char)mcb[i];
         printf("%c", (c >= 32 && c < 127) ? c : '.');
     }

@@ -1,3 +1,7 @@
+/**
+ *  @author      Jeremy Simon Thornton
+ *  @copyright   2026 Jeremy Simon Thornton
+ */
 #ifndef DOS_VERSION_H
 #define DOS_VERSION_H
 

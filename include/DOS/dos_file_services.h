@@ -64,7 +64,7 @@ dos_error_code_t dos_set_file_attributes(const char* path_name, dos_file_attribu
 // 4E  Find first matching file
 dos_error_code_t dos_find_first_file(const char* filespec, dos_file_attributes_t attributes);
 // 4F  Find next matching file
-dos_error_code_t dos_find_next_file(void);
+dos_error_code_t dos_find_next_file();
 // ...
 // 54  Get verify setting
 // 56  Rename file

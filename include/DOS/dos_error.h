@@ -3,8 +3,8 @@
 * @copyright   2024, 2025, 2026 Jeremy Simon Thornton
 *
 */
-#ifndef DOS_ERROR
-#define DOS_ERROR
+#ifndef DOS_ERROR_H
+#define DOS_ERROR_H
 
 #include "dos_error_types.h"
 

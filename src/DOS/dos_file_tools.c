@@ -16,12 +16,12 @@
 dos_error_code_t dos_file_size(dos_file_handle_t fhandle,  dos_file_size_t* size) {
     dos_file_position_t i, j;
     dos_error_code_t e;
-    e = dos_move_file_pointer(fhandle, 0, FSEEK_CUR, &i);      // save current position
-    if(e) return e;
-    e = dos_move_file_pointer(fhandle, 0, FSEEK_END, &j);      // seek to the end
-    if(e) return e;
-    e = dos_move_file_pointer(fhandle, i, FSEEK_SET, &i);      // restore original position
-    if(e) return e;
+    e = dos_move_file_pointer(fhandle, 0, DOS_FSEEK_CUR, &i);      // save current position
+    if (e) return e;
+    e = dos_move_file_pointer(fhandle, 0, DOS_FSEEK_END, &j);      // seek to the end
+    if (e) return e;
+    e = dos_move_file_pointer(fhandle, i, DOS_FSEEK_SET, &i);      // restore original position
+    if (e) return e;
     *size = j;
     return DOS_SUCCESS;
 }
@@ -34,12 +34,12 @@ dos_error_code_t dos_file_exists(const char* path_name) {
 dos_error_code_t dos_file_eof(dos_file_handle_t fhandle) {
     dos_file_position_t i, j = 0;
     dos_error_code_t e;
-    e = dos_move_file_pointer(fhandle, 0, FSEEK_CUR, &i);       // save current position
-    if(e) return e;
-    e = dos_move_file_pointer(fhandle, 0, FSEEK_END, &j);       // get file size (seek to end)
-    if(e) return e;
-    e = dos_move_file_pointer(fhandle, i, FSEEK_SET, NULL);     // restore original position
-    if(e) return e;
+    e = dos_move_file_pointer(fhandle, 0, DOS_FSEEK_CUR, &i);       // save current position
+    if (e) return e;
+    e = dos_move_file_pointer(fhandle, 0, DOS_FSEEK_END, &j);       // get file size (seek to end)
+    if (e) return e;
+    e = dos_move_file_pointer(fhandle, i, DOS_FSEEK_SET, NULL);     // restore original position
+    if (e) return e;
     return i == j ? DOS_SUCCESS : DOS_INVALID_ENVIRONMENT;
 }
 
@@ -58,11 +58,11 @@ dos_file_size_t dos_get_file_size(const char* file_path) {
     dos_error_code_t e;
     dos_file_handle_t f;
     dos_file_size_t sz;
-    e = dos_open_file(file_path, ATTR_READ_ONLY, &f);
-    if(e) { dos_perror(__FUNCTION__, e); return 0; }
+    e = dos_open_file(file_path, DOS_ATTR_READ_ONLY, &f);
+    if (e) { dos_perror(__FUNCTION__, e); return 0; }
     e = dos_file_size(f, &sz);
-    if(e) { dos_perror(__FUNCTION__, e); return 0; }
+    if (e) { dos_perror(__FUNCTION__, e); return 0; }
     e = dos_close_file(f);
-    if(e) { dos_perror(__FUNCTION__, e); return 0; }
+    if (e) { dos_perror(__FUNCTION__, e); return 0; }
     return sz;
 }

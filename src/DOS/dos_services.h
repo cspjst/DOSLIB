@@ -98,7 +98,7 @@ void dos_terminate_process_with_return_code(unsigned char return_code);
 // 51  Get current process id (undocumented)
 
 // 52  Get pointer to DOS "INVARS" (undocumented)
-void __far* dos_undoc_get_ptr_invars(void);
+void __far* dos_undoc_get_ptr_invars();
 
 // 53  Generate drive parameter table (undocumented)
 

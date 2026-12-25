@@ -3,8 +3,8 @@
 * @copyright   2024, 2025, 2026 Jeremy Simon Thornton
 *
 */
-#ifndef DOS_SERVICES_FILES_CONSTANTS_H
-#define DOS_SERVICES_FILES_CONSTANTS_H
+#ifndef DOS_FILE_CONSTANTS_H
+#define DOS_FILE_CONSTANTS_H
 
 // As per Microsoft MS-DOS programmer's reference 1993
 #define DOS_MAX_PATH        64
@@ -18,36 +18,36 @@
 
 /**
  *  |5|4|3|2|1|0|  CX  valid file attributes
-	 | | | | | `---- 1 = read only
-	 | | | | `----- 1 = hidden
-	 | | | `------ 1 = system
-	 | `--------- not used for this call
-	 `---------- 1 = archive
+     | | | | | `---- 1 = read only
+     | | | | `----- 1 = hidden
+     | | | `------ 1 = system
+     | `--------- not used for this call
+     `---------- 1 = archive
  */
 typedef enum {
-    ATTR_READ_ONLY  = 1,
-    ATTR_HIDDEN     = 2,
-    ATTR_SYSTEM     = 4,
-    ATTR_ARCHIVE    = 32
+    DOS_ATTR_READ_ONLY  = 1,
+    DOS_ATTR_HIDDEN     = 2,
+    DOS_ATTR_SYSTEM     = 4,
+    DOS_ATTR_ARCHIVE    = 32
 } dos_valid_file_attributes_t;
 
 typedef enum {
-    GET_DEVICE_INFO = 0,   //IOCTL,0   Get Device Information
-	SET_DEVICE_INFO        // IOCTL,1   Set Device Information
-	//IOCTL,2   Read From Character Device
-	//IOCTL,3   Write to Character Device
-	//IOCTL,4   Read From Block Device
-	//IOCTL,5   Write to Block Device
-	//IOCTL,6   Get Input Status
-	//IOCTL,7   Get Output Status
-	//IOCTL,8   Device Removable Query
-	//IOCTL,9   Device Local or Remote Query
-	//IOCTL,A   Handle Local or Remote Query
-	//IOCTL,B   Set Sharing Retry Count
-	//IOCTL,C   Generic I/O for Handles
-	//IOCTL,D   Generic I/O for Block Devices (3.2+)
-	//IOCTL,E   Get Logical Drive (3.2+)
-	//IOCTL,F   Set Logical Drive (3.2+)
+    DOS_GET_DEVICE_INFO = 0,   //IOCTL,0   Get Device Information
+    DOS_SET_DEVICE_INFO        // IOCTL,1   Set Device Information
+    //IOCTL,2   Read From Character Device
+    //IOCTL,3   Write to Character Device
+    //IOCTL,4   Read From Block Device
+    //IOCTL,5   Write to Block Device
+    //IOCTL,6   Get Input Status
+    //IOCTL,7   Get Output Status
+    //IOCTL,8   Device Removable Query
+    //IOCTL,9   Device Local or Remote Query
+    //IOCTL,A   Handle Local or Remote Query
+    //IOCTL,B   Set Sharing Retry Count
+    //IOCTL,C   Generic I/O for Handles
+    //IOCTL,D   Generic I/O for Block Devices (3.2+)
+    //IOCTL,E   Get Logical Drive (3.2+)
+    //IOCTL,F   Set Logical Drive (3.2+)
 } dos_ioctl_t;
 
 // DOS Device Data Word — bit masks (16-bit, bits 0 to 15)
@@ -71,9 +71,9 @@ typedef enum {
 } dos_stream_mode_t;
 
 typedef enum {
-    FSEEK_SET,
-    FSEEK_CUR,
-    FSEEK_END
+    DOS_FSEEK_SET,
+    DOS_FSEEK_CUR,
+    DOS_FSEEK_END
 } dos_file_seek_attributes_t;
 
 /**
@@ -95,13 +95,13 @@ typedef enum {
 *  `--
 */
 typedef enum {
-    CREATE_READ_WRITE = 0,
-    CREATE_READ_ONLY,
-    CREATE_HIDDEN,
-    CREATE_SYSTEM = 4,
-    CREATE_VOLUME = 8,
-    CREATE_ARCHIVE = 32,
-    CREATE_SHAREABLE = 128
+    DOS_CREATE_READ_WRITE = 0,
+    DOS_CREATE_READ_ONLY,
+    DOS_CREATE_HIDDEN,
+    DOS_CREATE_SYSTEM = 4,
+    DOS_CREATE_VOLUME = 8,
+    DOS_CREATE_ARCHIVE = 32,
+    DOS_CREATE_SHAREABLE = 128
 } dos_file_create_attributes_t;
 
 /**
@@ -124,15 +124,15 @@ typedef enum {
 * @note file pointer is placed at beginning of file
 */
 typedef enum {
-    ACCESS_READ_ONLY = 0,
-    ACCESS_WRITE_ONLY,
-    ACCESS_READ_WRITE,
-    SHARE_EXCLUSIVE = 0,
-    DENY_READ_WRITE = 16,
-    DENY_WRITE = 32,
-    DENY_READ = 48,
-    SHARE_FULL = 64,
-    PRIVATE = 128
+    DOS_ACCESS_READ_ONLY = 0,
+    DOS_ACCESS_WRITE_ONLY,
+    DOS_ACCESS_READ_WRITE,
+    DOS_SHARE_EXCLUSIVE = 0,
+    DOS_DENY_READ_WRITE = 16,
+    DOS_DENY_WRITE = 32,
+    DOS_DENY_READ = 48,
+    DOS_SHARE_FULL = 64,
+    DOS_PRIVATE = 128
 } dos_file_access_attributes_t;
 
 /**
@@ -150,13 +150,13 @@ typedef enum {
 *  `---------- 1 = archive
 */
 typedef enum {
-    FIND_NORMAL      = 0,
-    FIND_READ_ONLY   = 1,
-    FIND_HIDDEN      = 2,
-    FIND_SYSTEM      = 4,
-    FIND_VOLUME      = 8,
-    FIND_SUBDIR      = 16,
-    FIND_ARCHIVE     = 32
+    DOS_FIND_NORMAL      = 0,
+    DOS_FIND_READ_ONLY   = 1,
+    DOS_FIND_HIDDEN      = 2,
+    DOS_FIND_SYSTEM      = 4,
+    DOS_FIND_VOLUME      = 8,
+    DOS_FIND_SUBDIR      = 16,
+    DOS_FIND_ARCHIVE     = 32
 } dos_file_find_attributes_t;
 
 #endif

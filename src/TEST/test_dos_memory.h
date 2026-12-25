@@ -3,8 +3,8 @@
 * @copyright   2026 Jeremy Simon Thornton
 *
 */
-#ifndef TEST_MEMORY_H
-#define TEST_MEMORY_H
+#ifndef TEST_DOS_MEMORY_H
+#define TEST_DOS_MEMORY_H
 
 void test_allocate_memory();
 void test_free_memory();

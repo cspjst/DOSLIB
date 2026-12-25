@@ -4,6 +4,9 @@
 *
 * @url http://bitsavers.informatik.uni-stuttgart.de/pdf/borland/turbo_c/Turbo_C_Reference_Guide_1987.pdf
 * @url https://www.stanislavs.org/helppc/
+*
+* General INT 21h services. File and disk services live in
+* dos_file_services.h, memory services in dos_memory_services.h.
 */
 #ifndef DOS_SERVICES_H
 #define DOS_SERVICES_H
@@ -25,6 +28,8 @@
 // B  Check standard input status
 // C  Clear keyboard buffer, invoke keyboard function
 
+// D, E  @see dos_file_services.h
+
 // F  Open file using FCB
 // 10  Close file using FCB
 // 11  Search for first entry using FCB
@@ -35,6 +40,8 @@
 // 16  Create a file using FCB
 // 17  Rename file using FCB
 // 18  DOS dummy function (CP/M) (not used/listed)
+
+// 19, 1A  @see dos_file_services.h
 
 // 1B  Get allocation table information
 // 1C  Get allocation table info for specific device
@@ -48,7 +55,7 @@
 // 24  Set relative record field for FCB
 
 // 25  Set interrupt vector
-void dos_set_interrupt_vector(unsigned char vec_num, void* phandler);
+void dos_set_interrupt_vector(unsigned char vec_num, void __far* phandler);
 
 // 26  Create new program segment
 // 27  Random block read using FCB
@@ -64,6 +71,8 @@ void dos_get_time(dos_time_t* time);
 // 2D  Set time
 dos_error_code_t dos_set_time(const dos_time_t* time);
 
+// 2E, 2F  @see dos_file_services.h
+
 // 30  Get DOS version number
 // 31  Terminate process and remain resident
 // 32  Get pointer to drive parameter table (undocumented)
@@ -71,7 +80,10 @@ dos_error_code_t dos_set_time(const dos_time_t* time);
 // 34  Get address to DOS critical flag (undocumented)
 
 // 35  Get interrupt vector
-void* dos_get_interrupt_vector(unsigned char vec_num);
+void __far* dos_get_interrupt_vector(unsigned char vec_num);
+
+// 36 - 47  @see dos_file_services.h
+// 48 - 4A  @see dos_memory_services.h
 
 // 4B  EXEC load and execute program (func 1 undocumented)
 
@@ -79,6 +91,8 @@ void* dos_get_interrupt_vector(unsigned char vec_num);
 void dos_terminate_process_with_return_code(unsigned char return_code);
 
 // 4D  Get return code of a sub-process
+
+// 4E, 4F  @see dos_file_services.h
 
 // 50  Set current process id (undocumented)
 // 51  Get current process id (undocumented)
@@ -88,6 +102,10 @@ void __far* dos_undoc_get_ptr_invars();
 
 // 53  Generate drive parameter table (undocumented)
 
+// 54  @see dos_file_services.h
+
 // 55  Create PSP (undocumented)
+
+// 56, 57  @see dos_file_services.h
 
 #endif

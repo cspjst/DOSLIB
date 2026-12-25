@@ -3,8 +3,8 @@
 * @copyright   2024, 2025, 2026 Jeremy Simon Thornton
 *
 */
-#ifndef DOS_EERROR_CODES_H
-#define DOS_EERROR_CODES_H
+#ifndef DOS_ERROR_CODES_H
+#define DOS_ERROR_CODES_H
 /**
 * Classic 12h codes
 */

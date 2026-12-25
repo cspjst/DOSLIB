@@ -4,8 +4,8 @@
 *
 */
 
-#ifndef DOS_SERVICES_FILES_TYPES_H
-#define DOS_SERVICES_FILES_TYPES_H
+#ifndef DOS_FILE_TYPES_H
+#define DOS_FILE_TYPES_H
 
 typedef unsigned short dos_file_handle_t;
 typedef unsigned short dos_file_attributes_t;

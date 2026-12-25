@@ -119,17 +119,17 @@
 #define DOS_GET_SET_DISK_SERIAL_NUMBER                      0x69    // UNDOCUMENTED
 
 // SOFTWARE INTERRUPT NUMBERS
-#define IDIVIDE_BY_ZERO                                     0
-#define ISINGLE_STEP                                        1
-#define INONMASKABLE                                        2
-#define IBREAKPOINT                                         3
-#define IOVERFLOW                                           4
-#define IPRINT_SCREEN                                       5
-#define ISYSTEM_TIMER                                       8
-#define IKEYBOARD                                           9
-#define IDISKETTE                                           14
-#define IVIDEO                                              16
-#define IEQUIPMENT_DETERMINATION                            17
+#define DOS_IDIVIDE_BY_ZERO                                     0
+#define DOS_ISINGLE_STEP                                        1
+#define DOS_INONMASKABLE                                        2
+#define DOS_IBREAKPOINT                                         3
+#define DOS_IOVERFLOW                                           4
+#define DOS_IPRINT_SCREEN                                       5
+#define DOS_ISYSTEM_TIMER                                       8
+#define DOS_IKEYBOARD                                           9
+#define DOS_IDISKETTE                                           14
+#define DOS_IVIDEO                                              16
+#define DOS_IEQUIPMENT_DETERMINATION                            17
 
 // Undocumented table of pointers used by DOS (varies with DOS version)
 #define DOS_INVARS_MCB                                      -2      // word   segment of first Memory Control Block (MCB)

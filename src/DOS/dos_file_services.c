@@ -16,6 +16,7 @@
  * DS:DX = pointer to disk transfer area
  * returns nothing
  */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_set_dta(dos_dta_t* dta) {
     __asm {
         .8086
@@ -29,6 +30,7 @@ dos_error_code_t dos_set_dta(dos_dta_t* dta) {
         pop     ds
     }
 }
+#pragma enable_message(107)
 
 /**
  * @brief INT 21,2F - Get Disk Transfer Address
@@ -37,6 +39,7 @@ dos_error_code_t dos_set_dta(dos_dta_t* dta) {
  * on return:
  * ES:BX = pointer to current DTA
  */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_get_dta(dos_dta_t** dta) {
     __asm {
         .8086
@@ -56,6 +59,7 @@ dos_error_code_t dos_get_dta(dos_dta_t** dta) {
         pop     di
     }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,36 - Get Disk Free Space
@@ -70,8 +74,9 @@ dos_error_code_t dos_get_dta(dos_dta_t** dta) {
 * DX = number of clusters per drive
 *
 * - used to determine available space on specified disk
-* - see	INT 21,1B   INT 21,1C
+* - see INT 21,1B   INT 21,1C
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_get_disk_free_space(unsigned char drive_number, dos_file_disk_space_info_t* info) {
     __asm {
         .8086
@@ -96,6 +101,7 @@ END:    pop     ds
         pop     di
     }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21, 3C - Create File Using Handle
@@ -111,25 +117,27 @@ END:    pop     ds
 *
 * @note - if file already exists, it is truncated to zero bytes on opening
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_create_file(const char* path_name, dos_file_attributes_t create_attributes, dos_file_handle_t* fhandle) {
-	__asm {
-		.8086
-		push    di
+    __asm {
+        .8086
+        push    di
         push    ds
 
-		lds		dx, path_name
-		mov		cx, create_attributes
-		mov		ah, DOS_CREATE_FILE_USING_HANDLE
-		int		DOS_SERVICE
-		jc		END                             ; AX = error code return value
-		lds     di, fhandle
+        lds     dx, path_name
+        mov     cx, create_attributes
+        mov     ah, DOS_CREATE_FILE_USING_HANDLE
+        int     DOS_SERVICE
+        jc      END                             ; AX = error code return value
+        lds     di, fhandle
         mov     [di], ax                        ; AX = file handle
         mov     ax, DOS_SUCCESS                 ; AX = return value
 
 END:    pop     ds
         pop     di
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,3D Open File Using Handle
@@ -144,25 +152,27 @@ END:    pop     ds
 * AX = file handle if CF not set
 *    = error code if CF set  (see DOS ERROR CODES)
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_open_file(const char* path_name, unsigned char access_attributes, dos_file_handle_t* fhandle) {
-	__asm {
-		.8086
-		push    di
+    __asm {
+        .8086
+        push    di
         push    ds
 
-		lds		dx, path_name
-		mov		al, access_attributes
-		mov		ah, DOS_OPEN_FILE_USING_HANDLE
-		int		DOS_SERVICE
-		jc		END                             ; AX = error code return value
-		lds     di, fhandle
+        lds     dx, path_name
+        mov     al, access_attributes
+        mov     ah, DOS_OPEN_FILE_USING_HANDLE
+        int     DOS_SERVICE
+        jc      END                             ; AX = error code return value
+        lds     di, fhandle
         mov     [di], ax                        ; AX = file handle
         mov     ax, DOS_SUCCESS                 ; AX = return value
 
 END:    pop     ds
         pop     di
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,3E - Close File Using Handle
@@ -175,17 +185,19 @@ END:    pop     ds
 * - if file is opened for update, file time and date stamp as well as file size are updated in the directory
 * - handle is freed
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_close_file(dos_file_handle_t fhandle) {
-	__asm {
-		.8086
-		mov		bx, fhandle
-		mov		ah, DOS_CLOSE_FILE_USING_HANDLE
-		int		DOS_SERVICE
-		jc		END                             ; AX = error code return value
+    __asm {
+        .8086
+        mov     bx, fhandle
+        mov     ah, DOS_CLOSE_FILE_USING_HANDLE
+        int     DOS_SERVICE
+        jc      END                             ; AX = error code return value
         mov     ax, DOS_SUCCESS                 ; AX = return value
 END:
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,3F - Read From File or Device Using Handle
@@ -202,6 +214,7 @@ END:
 * - when AX is not equal to CX then a partial read occurred due to end of file
 * - if AX is zero, no data was read, and EOF occurred before read
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_read_file(dos_file_handle_t fhandle, unsigned short do_bytes, char* buffer, unsigned short* done_bytes) {
     __asm {
         .8086
@@ -222,6 +235,7 @@ END:    pop     ds
         pop     di
     }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,40 - Write To File or Device Using Handle
@@ -237,6 +251,7 @@ END:    pop     ds
 * - if AX is not equal to CX on return, a partial write occurred
 * - this function can be used to truncate a file to the current file position by writing zero bytes
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_write_file(dos_file_handle_t fhandle, unsigned short do_bytes, const char* buffer, unsigned short* done_bytes) {
     __asm {
         .8086
@@ -257,6 +272,7 @@ END:    pop     ds
         pop     di
     }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,41 - Delete File
@@ -271,27 +287,29 @@ END:    pop     ds
 * - FAT pointers are returned to DOS
 * @note - documented as not accepting wildcards in filename but actually does in several DOS versions
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_delete_file(const char* path_name) {
-	__asm {
-		.8086
+    __asm {
+        .8086
         push    ds
 
-		lds		dx, path_name
-		mov		ah, DOS_DELETE_FILE
-		int		DOS_SERVICE
-		jc		END                         ; AX = error code if CF set
-		mov     ax, DOS_SUCCESS             ; ensure AX correct
+        lds     dx, path_name
+        mov     ah, DOS_DELETE_FILE
+        int     DOS_SERVICE
+        jc      END                         ; AX = error code if CF set
+        mov     ax, DOS_SUCCESS             ; ensure AX correct
 
 END:    pop     ds
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,42 - Move File Pointer Using Handle
 * AH = 42h
 * AL = origin of move:
 *      00 = beginning of file plus offset  (SEEK_SET)
-*      01 = current location plus offset	(SEEK_CUR)
+*      01 = current location plus offset    (SEEK_CUR)
 *      02 = end of file plus offset  (SEEK_END)
 * BX = file handle
 * CX:DX = (signed) offset from origin of new file position
@@ -300,7 +318,7 @@ END:    pop     ds
 * CF clear if successful
 *     DX:AX = new file position in bytes from start of file
 *     DX = high order word of number of bytes to move
-*	  AX = low order word of number of bytes to move
+*     AX = low order word of number of bytes to move
 * CF set on error
 *    AX = error code
 *
@@ -315,28 +333,30 @@ END:    pop     ds
 * can corrupt the FAT in some versions of DOS; the file should first
 * be grown from zero to one byte and then to the desired large size
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_move_file_pointer(dos_file_handle_t fhandle, dos_file_position_t foffset, unsigned char forigin, dos_file_position_t* new_pos) {
-	__asm {
-		.8086
-		push    di
+    __asm {
+        .8086
+        push    di
         push    ds
 
         mov     dx, WORD PTR [foffset]      ; DX low order word of fposition
         mov     cx, WORD PTR [foffset + 2]  ; CX hi order word of fposition
-		mov		bx, fhandle
-		mov		al, forigin					; SEEK_SET, SEEK_CUR, SEEK_END
-		mov		ah, DOS_MOVE_FILE_POINTER_USING_HANDLE
-		int		DOS_SERVICE
-		jc		END                         ; AX = return error code
-		lds     di, new_pos
+        mov     bx, fhandle
+        mov     al, forigin                 ; SEEK_SET, SEEK_CUR, SEEK_END
+        mov     ah, DOS_MOVE_FILE_POINTER_USING_HANDLE
+        int     DOS_SERVICE
+        jc      END                         ; AX = return error code
+        lds     di, new_pos
         mov     [di], ax                    ; DX:AX = new file position (32-bit)
         mov     [di + 2], dx
         mov     ax, DOS_SUCCESS             ; AX return value
 
 END:    pop     ds
         pop     di
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,43 - Get/Set File Attributes
@@ -357,46 +377,50 @@ END:    pop     ds
 * AX = error code if CF set  (see DOS ERROR CODES)
 * CX = the attribute if AL was 00
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_get_file_attributes(const char* path_name, dos_file_attributes_t* attr) {
-	__asm {
-		.8086
-		push    di
+    __asm {
+        .8086
+        push    di
         push    ds
 
-		lds		dx, path_name
-		xor		al, al					; AL = 00 to get attribute
-		mov		ah, DOS_FILE_ATTRIBUTES
-		int		DOS_SERVICE
-		jc		END
-		lds     di, attr
+        lds     dx, path_name
+        xor     al, al                  ; AL = 00 to get attribute
+        mov     ah, DOS_FILE_ATTRIBUTES
+        int     DOS_SERVICE
+        jc      END
+        lds     di, attr
         mov     [di], cx
         mov     ax, DOS_SUCCESS
 
 END:    pop     ds
         pop     di
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * @note DOSBOX does not allow
 * @see file::attributes_t get_file_attributes(char* path_name)
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_set_file_attributes(const char* path_name, dos_file_attributes_t attributes) {
     __asm {
-		.8086
+        .8086
         push    ds
 
-		lds		dx, path_name
-		mov		cx, attributes
-		mov		al, 1				    ; AL = 01 to set attribute
-		mov		ah, DOS_FILE_ATTRIBUTES
-		int		DOS_SERVICE
-		jc		END
-		mov     ax, DOS_SUCCESS
+        lds     dx, path_name
+        mov     cx, attributes
+        mov     al, 1                   ; AL = 01 to set attribute
+        mov     ah, DOS_FILE_ATTRIBUTES
+        int     DOS_SERVICE
+        jc      END
+        mov     ax, DOS_SUCCESS
 
 END:    pop     ds
-	}
+    }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,4E - Find First Matching File
@@ -424,6 +448,7 @@ END:    pop     ds
 *
 * @note caller is responsible for ensuring DTA is set before calling
 */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_find_first_file(const char* filespec, dos_file_attributes_t attributes) {
     __asm {
         .8086
@@ -439,6 +464,7 @@ dos_error_code_t dos_find_first_file(const char* filespec, dos_file_attributes_t
 END:    pop     ds
     }
 }
+#pragma enable_message(107)
 
 /**
 * INT 21,4F - Find Next Matching File
@@ -452,7 +478,8 @@ END:    pop     ds
 *
 * @note caller is responsible for ensuring DTA is set before calling
 */
-dos_error_code_t dos_find_next_file(void) {
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
+dos_error_code_t dos_find_next_file() {
     __asm {
         .8086
         mov     ah, DOS_FIND_NEXT_MATCHING_FILE
@@ -462,29 +489,32 @@ dos_error_code_t dos_find_next_file(void) {
 END:
     }
 }
+#pragma enable_message(107)
 
 /**
  * INT 21,56 - Rename File
- *	AH = 56h
- *	DS:DX = pointer to old ASCIIZ path/filename
- *	ES:DI = pointer to new ASCIIZ path/filename
+ *  AH = 56h
+ *  DS:DX = pointer to old ASCIIZ path/filename
+ *  ES:DI = pointer to new ASCIIZ path/filename
  * on return:
- *	AX = error code if CF set
+ *  AX = error code if CF set
  */
+#pragma disable_message(107)    // the result is left in AX/AL by the __asm block
 dos_error_code_t dos_rename_file(const char* old_path, const char* new_path) {
-	__asm {
-		.8086
+    __asm {
+        .8086
         push    ds
         push    es
 
-		lds		dx, old_path
-		les     di, new_path
-		mov		ah, DOS_RENAME_FILE
-		int		DOS_SERVICE
-		jc		END
-		mov		ax, DOS_SUCCESS
+        lds     dx, old_path
+        les     di, new_path
+        mov     ah, DOS_RENAME_FILE
+        int     DOS_SERVICE
+        jc      END
+        mov     ax, DOS_SUCCESS
 
 END:    pop     es
         pop     ds
-	}
+    }
 }
+#pragma enable_message(107)

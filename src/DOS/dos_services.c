@@ -73,8 +73,8 @@ void* dos_get_interrupt_vector(unsigned char vec_num) {
  * returns nothing
  * - approved method of program termination
  * - restores the terminate, Ctrl-Break, and critical error exit
- * 	 addresses, flushes all buffers, frees memory and returns to
- * 	 DOS via the termination handler address
+ *   addresses, flushes all buffers, frees memory and returns to
+ *   DOS via the termination handler address
  * - does not close FCBs
  * - this function is not supported in versions of DOS before 2.x
  */
@@ -124,9 +124,9 @@ void dos_get_date(dos_date_t* date) {
  *
  * typedef struct {
  *  unsigned char   dotw;   // AL = day of the week (0=Sunday)
- * 	unsigned short  year;   // CX = year (1980-2099)
- * 	unsigned char   month;  // DH = month (1-12)
- * 	unsigned char   day;    // DL = day (1-31)
+ *  unsigned short  year;   // CX = year (1980-2099)
+ *  unsigned char   month;  // DH = month (1-12)
+ *  unsigned char   day;    // DL = day (1-31)
  * } dos_date_t;
  *
  * AH = 2B
@@ -166,9 +166,9 @@ dos_error_code_t dos_set_date(const dos_date_t* date) {
  *
  * typedef struct {
  *  unsigned char   hour;       // CH = hour (0-23)
- * 	unsigned char   minutes;    // CL = minutes (0-59)
- * 	unsigned char   seconds;    // DH = seconds (0-59)
- * 	unsigned char   hundredths; // DL = hundredths (0-99)
+ *  unsigned char   minutes;    // CL = minutes (0-59)
+ *  unsigned char   seconds;    // DH = seconds (0-59)
+ *  unsigned char   hundredths; // DL = hundredths (0-99)
  * } dos_time_t;
  *
  * AH = 2C
@@ -239,7 +239,7 @@ dos_error_code_t dos_set_time(const dos_time_t* time) {
  * AH = 52h on return:
  * ES:BX = pointer to DOS "invars", a table of pointers used by DOS (varies with DOS version):
  *
- * Offset Size		 Description
+ * Offset Size       Description
  *
  *  -12   word   sharing retry count (DOS 3.1-3.3)
  *  -10   word   sharing retry delay  (DOS 3.1-3.3)
