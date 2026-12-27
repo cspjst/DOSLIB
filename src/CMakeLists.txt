@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Toolchain (DOS / I86 / wcl) comes from cmk.sh -D flags.
-project(DOSLIB VERSION 0.8.5 LANGUAGES C)
+project(DOSLIB VERSION 0.8.6 LANGUAGES C)
 
 # Compiler options
 # Reference: https://users.pja.edu.pl/~jms/qnx/help/watcom/compiler-tools/cpopts.html

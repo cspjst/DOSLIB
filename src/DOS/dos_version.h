@@ -7,7 +7,7 @@
 
 #define DOS_VERSION_MAJOR  0
 #define DOS_VERSION_MINOR  8
-#define DOS_VERSION_PATCH  5
+#define DOS_VERSION_PATCH  6
 
 /**
  * single comparable value: 0xMMmm (major high byte, minor low byte)
@@ -15,7 +15,13 @@
  */
 #define DOS_VERSION        ((DOS_VERSION_MAJOR << 8) | DOS_VERSION_MINOR)
 
-#define DOS_VERSION_STRING "0.8.5"
+/**
+ * full comparable value: 0xMMmmpp (major, minor and patch a byte each), a long
+ * for the minimum-version checks, which must be able to name a patch
+ */
+#define DOS_VERSION_FULL   ((DOS_VERSION_MAJOR * 65536L) | (DOS_VERSION_MINOR << 8) | DOS_VERSION_PATCH)
+
+#define DOS_VERSION_STRING "0.8.6"
 
 /**
 * @brief   Version of DOS.LIB as built.

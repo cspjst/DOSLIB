@@ -5,7 +5,7 @@
 ██║  ██║██║   ██║╚════██║██║     ██║██╔══██╗
 ██████╔╝╚██████╔╝███████║███████╗██║██████╔╝
 ╚═════╝  ╚═════╝ ╚══════╝╚══════╝╚═╝╚═════╝
- © Jeremy Simon Thornton 2024 v 0.8.5
+ © Jeremy Simon Thornton 2024 v 0.8.6
 ```
 # DOSLIB
 C99/8086 library for the DOS INT 21h API: files, memory, errors and system services.
